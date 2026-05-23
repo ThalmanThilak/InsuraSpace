@@ -24,3 +24,33 @@ export interface PresetCard {
   command: string;
   description: string;
 }
+
+export interface HolidayFestival {
+  id: string;
+  country: string;
+  name: string;
+  date: string; // YYYY-MM-DD
+  community: string;
+  description: string;
+}
+
+export interface EmailAlertSim {
+  id: string;
+  holidayId: string;
+  holidayName: string;
+  country: string;
+  date: string;
+  sentAt: string;
+  subject: string;
+  body: string;
+}
+
+export interface AgentUser {
+  email: string;
+  name: string;
+  company?: string;
+  passwordHash: string;
+  gdprConsent: boolean;
+  gdprConsentTimestamp: string;
+}
+

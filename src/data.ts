@@ -1,4 +1,4 @@
-import { ExpatProfile, PresetCard } from "./types";
+import { ExpatProfile, PresetCard, HolidayFestival } from "./types";
 
 export const INSURANCE_PRESETS = [
   {
@@ -204,5 +204,68 @@ export const REFERRAL_PRESETS = [
     label: "Disability Coverage (BU) Approved Cleanly",
     text: "Successfully got private occupational disability (BU) approved with zero premium surcharges despite a history of sports knee injury."
   }
+];
+
+export const DEFAULT_HOLIDAYS: HolidayFestival[] = [
+  // India (Chronological Major Festivals)
+  { id: "h-in-pongal", country: "India", name: "Makar Sankranti / Pongal / Lohri", date: "2026-01-14", community: "Indian Community", description: "Harvest festival marking the transition of the Sun into Capricorn, celebrated with kites, bonfires, and sweet rice." },
+  { id: "h-in-rep", country: "India", name: "Republic Day", date: "2026-01-26", community: "Indian Community", description: "National celebration in India marking the adoption of the Constitution on Jan 26, 1950." },
+  { id: "h-in-shiv", country: "India", name: "Maha Shivaratri", date: "2026-02-15", community: "Indian Community", description: "The Great Night of Lord Shiva, marked by prayer, fasting, meditation, and quiet reflection." },
+  { id: "h-in-2", country: "India", name: "Holi", date: "2026-03-03", community: "Indian Community", description: "The famous colorful spring festival celebrating love, triumph of good, and the vibrant colors of fresh harvest." },
+  { id: "h-in-gudi", country: "India", name: "Gudi Padwa / Ugadi", date: "2026-03-19", community: "Indian Community", description: "Deccan traditional New Year's Day celebrating spring, fresh starts, neem leaf sweets, and bright gudis." },
+  { id: "h-in-eid-fitr", country: "India", name: "Eid al-Fitr", date: "2026-03-21", community: "Indian/Muslim Community", description: "The festive breaking of the Ramadan fast celebrated with sweets, family gatherings, and charity (Zakat)." },
+  { id: "h-in-ram", country: "India", name: "Rama Navami", date: "2026-03-27", community: "Indian Community", description: "Venerating the birthday of Lord Rama with devotional chants, fasts, and distribution of panakam." },
+  { id: "h-in-vaisakhi", country: "India", name: "Vaisakhi / Puthandu / Bihu", date: "2026-04-14", community: "Indian Community", description: "Major spring solar New Year harvest festivals celebrated with traditional dances, dynamic bhangra, and feasts." },
+  { id: "h-in-eid-adha", country: "India", name: "Eid al-Adha", date: "2026-05-27", community: "Indian/Muslim Community", description: "The sacred Festival of Sacrifice commemorating devotion through prayer, feasts, and charity splits." },
+  { id: "h-in-raksha", country: "India", name: "Raksha Bandhan", date: "2026-08-28", community: "Indian Community", description: "Warm celebration of sibling bonds, where sisters tie sacred protection threads (rakhis) on brothers' wrists." },
+  { id: "h-in-4", country: "India", name: "Independence Day", date: "2026-08-15", community: "Indian Community", description: "National day celebration marking India's historical independence from British rule in 1947." },
+  { id: "h-in-janmas", country: "India", name: "Krishna Janmashtami", date: "2026-09-04", community: "Indian Community", description: "Celebrating the birth of Lord Krishna with prayers, devotional songs, and high-energy Dahi Handi competitions." },
+  { id: "h-in-ganesh", country: "India", name: "Ganesh Chaturthi", date: "2026-09-14", community: "Indian Community", description: "Vibrant festival celebrating the birth of Lord Ganesha, featuring beautiful clay idols and sweet modaks." },
+  { id: "h-in-onam", country: "India", name: "Onam", date: "2026-09-24", community: "Indian Community", description: "Vibrant harvest festival of Kerala celebrated with spectacular floral carpets (Pookalam) and grand Onasadya feasts." },
+  { id: "h-in-gandhi", country: "India", name: "Gandhi Jayanti", date: "2026-10-02", community: "Indian Community", description: "National tribute honoring Mahatma Gandhi's birthday, celebrated worldwide as the International Day of Non-Violence." },
+  { id: "h-in-3", country: "India", name: "Dussehra / Vijayadashami", date: "2026-10-20", community: "Indian Community", description: "Victory of good over evil celebrating Rama's victory over Ravana and Durga's triumph over Mahishasura." },
+  { id: "h-in-1", country: "India", name: "Diwali", date: "2026-11-08", community: "Indian Community", description: "The beautiful festival of lights celebrating prosperity, inner light victory over darkness, sweets, and diyas." },
+  { id: "h-in-nanak", country: "India", name: "Guru Nanak Jayanti", date: "2026-11-24", community: "Indian Community", description: "The sacred anniversary of the founder of Sikhism, celebrated with deep prayers, hymns, and free communal langar meals." },
+  
+  // United States
+  { id: "h-us-1", country: "United States", name: "Memorial Day", date: "2026-05-25", community: "US Expatriates", description: "Honoring military heroes. (Alert is active 2-Days Prior on May 23!)" },
+  { id: "h-us-2", country: "United States", name: "Independence Day", date: "2026-07-04", community: "US Expatriates", description: "US Fourth of July barbecue, family reunion, and fireworks celebrations." },
+  { id: "h-us-3", country: "United States", name: "Thanksgiving Day", date: "2026-11-26", community: "US Expatriates", description: "National gratitude feast, family gathering, and seasonal travel." },
+  
+  // Canada
+  { id: "h-ca-1", country: "Canada", name: "Victoria Day", date: "2026-05-25", community: "Canadian Expats", description: "Celebrating the sovereign's birthday, marking unofficial start of summer. (Alert active!)" },
+  { id: "h-ca-2", country: "Canada", name: "Canada Day", date: "2026-07-01", community: "Canadian Expats", description: "National holiday celebrating the confederation anniversary." },
+  { id: "h-ca-3", country: "Canada", name: "Thanksgiving Day", date: "2026-10-12", community: "Canadian Expats", description: "Gratitude feast for the harvests of autumn." },
+  
+  // United Kingdom
+  { id: "h-uk-1", country: "United Kingdom", name: "Spring Bank Holiday", date: "2026-05-25", community: "British Expats", description: "Late-spring holiday for rest, outdoor travel, and family visits. (Alert active!)" },
+  { id: "h-uk-2", country: "United Kingdom", name: "Guy Fawkes Night", date: "2026-11-05", community: "British Expats", description: "Bonfire night with safety fireworks, toffee apples, and model effigies." },
+  { id: "h-uk-3", country: "United Kingdom", name: "Boxing Day", date: "2026-12-26", community: "British Expats", description: "Traditional day of spending time with remaining family, shopping, or soccer matches." },
+  
+  // Brazil
+  { id: "h-br-1", country: "Brazil", name: "Carnival", date: "2026-02-17", community: "Brazilian Expats", description: "Extravagant Samba, music, and colorful street parades preceding Lent." },
+  { id: "h-br-2", country: "Brazil", name: "Independence Day", date: "2026-09-07", community: "Brazilian Expats", description: "Marking national independence with patriotic parades and family lunches." },
+  { id: "h-br-3", country: "Brazil", name: "San Vito / Italian-Brazilian Fest", date: "2026-05-25", community: "Brazilian Expats", description: "Italian expat heritage and culinary festival in São Paulo and worldwide. (Alert active!)" },
+  
+  // Spain
+  { id: "h-es-1", country: "Spain", name: "National Day of Spain", date: "2026-10-12", community: "Spanish Expats", description: "Fiesta Nacional de España marking Columbus's arrival with grand parades." },
+  { id: "h-es-2", country: "Spain", name: "Three Kings Day", date: "2026-01-06", community: "Spanish Expats", description: "Epiphany gift-giving celebrations with Kings' rings cakes (Roscón)." },
+  { id: "h-es-3", country: "Spain", name: "San Fermin (Bull Run)", date: "2026-07-07", community: "Spanish Expats", description: "Pamplona's traditional street running with structural bull guards." },
+  
+  // South Africa
+  { id: "h-za-1", country: "South Africa", name: "Heritage Day ('Braai Day')", date: "2026-09-24", community: "South African Expats", description: "Celebrating cultural diversity and unifying with traditional barbecues." },
+  { id: "h-za-2", country: "South Africa", name: "Freedom Day", date: "2026-04-27", community: "South African Expats", description: "Commemorating the first post-apartheid multi-racial democratic elections." },
+  
+  // Turkey
+  { id: "h-tr-1", country: "Turkey", name: "Youth & Sports Day", date: "2026-05-19", community: "Turkish Expats", description: "Marking Atatürk's landing at Samsun, celebrating young athletes." },
+  { id: "h-tr-2", country: "Turkey", name: "Republic Day", date: "2026-10-29", community: "Turkish Expats", description: "Celebrating the proclamation of the Republic of Turkey in 1923." },
+  
+  // China
+  { id: "h-cn-1", country: "China", name: "Lunar New Year / Spring Festival", date: "2026-02-17", community: "Chinese/East Asian Community", description: "Traditional solar-lunar new year celebrations with dumplings and family gatherings." },
+  { id: "h-cn-2", country: "China", name: "Mid-Autumn Festival / Moon Festival", date: "2026-09-25", community: "East Asian Community", description: "Appreciating the full moon, lanterns, and gifting sweet mooncakes." },
+  
+  // Global Expat
+  { id: "h-global-1", country: "Global Expat", name: "Christmas Day", date: "2026-12-25", community: "Universal Expats", description: "Universal festive mid-winter vacation and family presents." },
+  { id: "h-global-2", country: "Global Expat", name: "New Year's Day", date: "2026-01-01", community: "Universal Expats", description: "A Fresh start celebrate with worldwide firework countdowns and goals." }
 ];
 
