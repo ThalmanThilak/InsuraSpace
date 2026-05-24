@@ -28,6 +28,8 @@ import {
   LogOut
 } from "lucide-react";
 import { BeautifulResponse } from "./components/BeautifulResponse";
+import { DashboardMetrics } from "./components/DashboardMetrics";
+import { PerformanceChart } from "./components/PerformanceChart";
 import { 
   INSURANCE_PRESETS, 
   OBJECTION_PRESETS, 
@@ -1783,6 +1785,8 @@ Office: Munich, Germany`;
             </div>
           </div>
 
+          <DashboardMetrics />
+
           {/* UNIQUE HIGH-VISIBILITY GLOBAL CLIENT SELECTOR */}
           <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4 font-sans">
             <div className="space-y-1">
@@ -1839,11 +1843,12 @@ Office: Munich, Germany`;
             </div>
           </div>
 
-          {/* LAYOUT VERTICAL CONTAINER */}
-          <div className="space-y-6">
+          {/* LAYOUT GRID CONTAINER */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             
-            {/* BLOCK 1: INTERACTIVE FORM WORKSHEET */}
-            <div className="w-full flex flex-col gap-6">
+            {/* LEFT COLUMN: WORKSHEETS & ANALYTICS */}
+            <div className="lg:col-span-5 flex flex-col gap-6">
+              <PerformanceChart />
               
               <div className="bg-white rounded-lg border border-[#e2e8f0] p-6 shadow-xs flex flex-col justify-between">
                 
@@ -3309,7 +3314,7 @@ Office: Munich, Germany`;
             </div>
 
             {/* BLOCK 2: WORKSPACE REPORT CONSULTATION CANVAS */}
-            <div className="w-full flex flex-col min-h-[440px]">
+            <div className="lg:col-span-7 flex flex-col min-h-[440px]">
               
               <div className="bg-white rounded-lg border border-[#e2e8f0] flex flex-col overflow-hidden shadow-xs">
                 
