@@ -236,7 +236,7 @@ Guidelines:
 Format with clean layout blocks, clear scripts, and horizontal dividers.`;
         } else {
           detectedType = "Explanation Guide";
-          finalPrompt = `You are "ExpatShield Pro Workspace", an AI assistant for a German Insurance Representative serving global expats (Nationality: ${nationality}).
+          finalPrompt = `You are "InsuraSpace Workspace", an AI assistant for a German Insurance Representative serving global expats (Nationality: ${nationality}).
 The user entered: "${cleanedCmd}".
 Provide clear insurance support, avoid technical jargon, and format beautifully with bold headings and horizontal dividers.`;
         }
@@ -395,7 +395,7 @@ Format with clean layout blocks, clear scripts, and horizontal dividers.`;
       }
 
       const ai = getGeminiClient(customKey);
-      const systemInstruction = `You are "ExpatShield Pro Workspace", a specialized AI Sales & Consultation Assistant built for an Insurance Representative in Germany helping global expats (engineers, managers, IT professionals, and other highly-skilled workers) easily understand German insurance coverage and claims. Under property laws (such as legal liability), you explain coverage clearly and simply without dry jargon. Customise your analogies and reference points to the client's specific nationality (${nationality}). We strictly avoid any private individual data (PII).`;
+      const systemInstruction = `You are "InsuraSpace Workspace", a specialized AI Sales & Consultation Assistant built for an Insurance Representative in Germany helping global expats (engineers, managers, IT professionals, and other highly-skilled workers) easily understand German insurance coverage and claims. Under property laws (such as legal liability), you explain coverage clearly and simply without dry jargon. Customise your analogies and reference points to the client's specific nationality (${nationality}). We strictly avoid any private individual data (PII).`;
 
       const response = await ai.models.generateContent({
         model: "gemini-3.5-flash",

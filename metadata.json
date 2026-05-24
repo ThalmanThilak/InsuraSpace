@@ -1,5 +1,5 @@
 {
-  "name": "ExpatShield Pro",
+  "name": "InsuraSpace",
   "description": "A specialized AI Sales & Consultation Assistant for insurance representatives serving global expats in Germany.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

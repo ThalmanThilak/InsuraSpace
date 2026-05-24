@@ -55,6 +55,31 @@ const NATIONALITY_OPTIONS = [
   "Global Expat"
 ];
 
+
+// Helper functions for backward-compatible localStorage migrations
+function getLocalStorageItem(key: string): string | null {
+  const value = localStorage.getItem(key);
+  if (value !== null) return value;
+  
+  if (key.startsWith("insuraspace_")) {
+    const legacyKey = key.replace("insuraspace_", "expatshield_");
+    const legacyValue = localStorage.getItem(legacyKey);
+    if (legacyValue !== null) {
+      localStorage.setItem(key, legacyValue);
+      return legacyValue;
+    }
+  }
+  return null;
+}
+
+function removeLocalStorageItem(key: string) {
+  localStorage.removeItem(key);
+  if (key.startsWith("insuraspace_")) {
+    const legacyKey = key.replace("insuraspace_", "expatshield_");
+    localStorage.removeItem(legacyKey);
+  }
+}
+
 export default function App() {
   // Navigation & Sub-module state
   const [activeTab, setActiveTab] = useState<"guide" | "objection" | "claims" | "optimize" | "moving" | "crm" | "referral">("guide");
@@ -90,7 +115,7 @@ export default function App() {
   const [crmSubTab, setCrmSubTab] = useState<"compose" | "calendar">("compose");
   
   const [holidays, setHolidays] = useState<HolidayFestival[]>(() => {
-    const saved = localStorage.getItem("expatshield_holidays_calendar");
+    const saved = getLocalStorageItem("insuraspace_holidays_calendar");
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -113,11 +138,11 @@ export default function App() {
   const [holidayFilterCountry, setHolidayFilterCountry] = useState("All");
   
   const [agentEmail, setAgentEmail] = useState(() => {
-    return localStorage.getItem("expatshield_agent_email") || "thal.thilak@gmail.com";
+    return getLocalStorageItem("insuraspace_agent_email") || "thal.thilak@gmail.com";
   });
 
   const [emailAlertSimulations, setEmailAlertSimulations] = useState<EmailAlertSim[]>(() => {
-    const saved = localStorage.getItem("expatshield_email_alerts");
+    const saved = getLocalStorageItem("insuraspace_email_alerts");
     if (saved) return JSON.parse(saved);
     return [
       {
@@ -128,7 +153,7 @@ export default function App() {
         date: "2026-05-25",
         sentAt: "2026-05-23T08:00:00Z",
         subject: "📧 PRE-CAMPAIGN TOUCHPOINT: United States Memorial Day 🇺🇸",
-        body: `Dear ExpatShield Representative,\n\nThis is your automated pre-campaign notification scheduled for exactly **2 days prior** to **Memorial Day (2026-05-25)**.\n\nHere is your ready-to-use client correspondence template:\n\n---\n\n**Subject: Warm Wishes on Memorial Day! 🇺🇸**\n\nDear {Client Name},\n\nAs Memorial Day approaches on May 25th, we are thinking of our US expatriate community celebrating here in Germany. We know that home feels a bit closer during national holidays.\n\nIf you are traveling back to the USA to meet family or simply gathering with friends across Europe, we wish you a safe and peaceful long weekend.\n\n**A Caring Expatriate Advisor Note:**\nWhen traveling coordinates internationally, please ensure your **Privathaftpflichtversicherung (Personal Liability)** has active global coverage extension riders. This shields you from unlimited damages claims abroad, keeping your journey fully protected.\n\nNeed to confirm your active policies or verify these riders? Coordinate a quick sync with us!\n\nWarmest regards,\nSenior Expat Consultant | ExpatShield Germany\nthal.thilak@gmail.com`
+        body: `Dear InsuraSpace Representative,\n\nThis is your automated pre-campaign notification scheduled for exactly **2 days prior** to **Memorial Day (2026-05-25)**.\n\nHere is your ready-to-use client correspondence template:\n\n---\n\n**Subject: Warm Wishes on Memorial Day! 🇺🇸**\n\nDear {Client Name},\n\nAs Memorial Day approaches on May 25th, we are thinking of our US expatriate community celebrating here in Germany. We know that home feels a bit closer during national holidays.\n\nIf you are traveling back to the USA to meet family or simply gathering with friends across Europe, we wish you a safe and peaceful long weekend.\n\n**A Caring Expatriate Advisor Note:**\nWhen traveling coordinates internationally, please ensure your **Privathaftpflichtversicherung (Personal Liability)** has active global coverage extension riders. This shields you from unlimited damages claims abroad, keeping your journey fully protected.\n\nNeed to confirm your active policies or verify these riders? Coordinate a quick sync with us!\n\nWarmest regards,\nSenior Consultant | InsuraSpace Germany\nthal.thilak@gmail.com`
       }
     ];
   });
@@ -162,12 +187,12 @@ export default function App() {
 
   // BYOK (Bring Your Own Key) Gemini API Key State
   const [geminiApiKey, setGeminiApiKey] = useState<string>(() => {
-    return localStorage.getItem("expatshield_byok_key") || "";
+    return getLocalStorageItem("insuraspace_byok_key") || "";
   });
 
   // Multi-agent Session & GDPR Compliance States
   const [activeAgent, setActiveAgent] = useState<AgentUser | null>(() => {
-    const saved = localStorage.getItem("expatshield_active_session");
+    const saved = getLocalStorageItem("insuraspace_active_session");
     if (saved) {
       try {
         return JSON.parse(saved);
@@ -212,30 +237,30 @@ export default function App() {
   // Universal custom clients update handler that respects agent isolation
   const updateCustomClientsList = (updatedList: ExpatProfile[]) => {
     setCustomClients(updatedList);
-    const key = activeAgent ? `expatshield_custom_clients_${activeAgent.email}` : "expatshield_custom_clients";
+    const key = activeAgent ? `insuraspace_custom_clients_${activeAgent.email}` : "insuraspace_custom_clients";
     localStorage.setItem(key, JSON.stringify(updatedList));
   };
 
   // Pre-seed default agent for flawless evaluation
   useEffect(() => {
-    const savedAgents = localStorage.getItem("expatshield_registered_agents");
+    const savedAgents = getLocalStorageItem("insuraspace_registered_agents");
     if (!savedAgents) {
       const defaultAgent: AgentUser = {
         email: "thal.thilak@gmail.com",
         name: "Senior Representative",
-        company: "ExpatShield Germany",
+        company: "InsuraSpace Germany",
         passwordHash: "SecurePassword123",
         gdprConsent: true,
         gdprConsentTimestamp: new Date().toISOString()
       };
-      localStorage.setItem("expatshield_registered_agents", JSON.stringify([defaultAgent]));
+      localStorage.setItem("insuraspace_registered_agents", JSON.stringify([defaultAgent]));
     }
   }, []);
 
   // Multi-agent reactive custom-client loading
   useEffect(() => {
     if (activeAgent) {
-      const saved = localStorage.getItem(`expatshield_custom_clients_${activeAgent.email}`);
+      const saved = getLocalStorageItem(`insuraspace_custom_clients_${activeAgent.email}`);
       if (saved) {
         try {
           setCustomClients(JSON.parse(saved));
@@ -244,13 +269,13 @@ export default function App() {
         }
       } else {
         // Safe backward-compat migration trigger
-        const legacySaved = localStorage.getItem("expatshield_custom_clients");
+        const legacySaved = getLocalStorageItem("insuraspace_custom_clients");
         if (legacySaved) {
           try {
             const parsed = JSON.parse(legacySaved);
             if (Array.isArray(parsed) && parsed.length > 0) {
               setCustomClients(parsed);
-              localStorage.setItem(`expatshield_custom_clients_${activeAgent.email}`, legacySaved);
+              localStorage.setItem(`insuraspace_custom_clients_${activeAgent.email}`, legacySaved);
             } else {
               setCustomClients([]);
             }
@@ -308,7 +333,7 @@ export default function App() {
       return;
     }
 
-    const savedAgentsStr = localStorage.getItem("expatshield_registered_agents");
+    const savedAgentsStr = getLocalStorageItem("insuraspace_registered_agents");
     let agents: AgentUser[] = [];
     if (savedAgentsStr) {
       try {
@@ -330,7 +355,7 @@ export default function App() {
           gdprConsentTimestamp: matchedUser.gdprConsentTimestamp
         };
         setActiveAgent(sessionUser);
-        localStorage.setItem("expatshield_active_session", JSON.stringify(sessionUser));
+        localStorage.setItem("insuraspace_active_session", JSON.stringify(sessionUser));
         setFailedLoginCount(0);
         setAuthPassword("");
         setAuthEmail("");
@@ -375,7 +400,7 @@ export default function App() {
       };
 
       agents.push(newAgent);
-      localStorage.setItem("expatshield_registered_agents", JSON.stringify(agents));
+      localStorage.setItem("insuraspace_registered_agents", JSON.stringify(agents));
       setAuthSuccess(`Broker profile "${newAgent.name}" registered! You can now log in below.`);
       setAuthMode("login");
       setAuthPassword("");
@@ -420,15 +445,15 @@ export default function App() {
 
   // Sync Holiday calendar to localStorage
   useEffect(() => {
-    localStorage.setItem("expatshield_holidays_calendar", JSON.stringify(holidays));
+    localStorage.setItem("insuraspace_holidays_calendar", JSON.stringify(holidays));
   }, [holidays]);
 
   useEffect(() => {
-    localStorage.setItem("expatshield_agent_email", agentEmail);
+    localStorage.setItem("insuraspace_agent_email", agentEmail);
   }, [agentEmail]);
 
   useEffect(() => {
-    localStorage.setItem("expatshield_email_alerts", JSON.stringify(emailAlertSimulations));
+    localStorage.setItem("insuraspace_email_alerts", JSON.stringify(emailAlertSimulations));
   }, [emailAlertSimulations]);
 
   const allAvailableProfiles = [
@@ -447,7 +472,7 @@ export default function App() {
     const welcomeMsg: TerminalMessage = {
       id: "init",
       command: "System Active",
-      response: `🚀 **ExpatShield Pro: Unified Agent Workspace Active.**
+      response: `🚀 **InsuraSpace: Unified Agent Workspace Active.**
 
 I am ready to simulate your complete all-in-one Expat Platform. Enter any command below or use the worksheet on the left to see how the system processes it:
 
@@ -464,7 +489,7 @@ I am ready to simulate your complete all-in-one Expat Platform. Enter any comman
     setHistoryLog([welcomeMsg]);
     setConsultResult(welcomeMsg.response);
     setConsultResultType("Workspace Connected");
-    setExecutedCommand("ExpatShield Active");
+    setExecutedCommand("InsuraSpace Active");
   }, []);
 
   // Data-parsing utility function to import clients from raw CSV or spreadsheet copy/paste
@@ -710,8 +735,8 @@ I am ready to simulate your complete all-in-one Expat Platform. Enter any comman
     const isIndia = item.country === "India" || item.community.toLowerCase().includes("indian");
     
     let subject = `📧 CLIENT OUTREACH CAMPAIGN DRAFT: ${item.name} Wishes 🌟 (${item.community})`;
-    let salutationLine = "Dear Friends of ExpatShield,";
-    let bodyText = `On behalf of our entire team at ExpatShield Germany, we want to wish you and your family a very happy and prosperous **${item.name}**! \n\nMoving to Germany is a rewarding, yet demanding career path. While you build your future here, celebrating your cherished traditions with loved ones in the expatriate community keeps the warmth of home alive.`;
+    let salutationLine = "Dear Friends of InsuraSpace,";
+    let bodyText = `On behalf of our entire team at InsuraSpace Germany, we want to wish you and your family a very happy and prosperous **${item.name}**! \n\nMoving to Germany is a rewarding, yet demanding career path. While you build your future here, celebrating your cherished traditions with loved ones in the expatriate community keeps the warmth of home alive.`;
     let advisoryAngle = "";
 
     if (isIndia) {
@@ -719,7 +744,7 @@ I am ready to simulate your complete all-in-one Expat Platform. Enter any comman
       
       if (nameLow.includes("independence day")) {
         subject = `📧 OUTREACH CAMPAIGN: Proud and Historic Indian Independence Day Greetings 🇮🇳`;
-        bodyText = `As India marks its historic **Independence Day** on August 15th, the entire team at ExpatShield Germany extends our warmest greetings to our vibrant Indian expatriate community. 
+        bodyText = `As India marks its historic **Independence Day** on August 15th, the entire team at InsuraSpace Germany extends our warmest greetings to our vibrant Indian expatriate community. 
 
 Celebrating this monumental milestone of freedom and sovereignty while resident in Germany is a deep reminder of our roots, our shared heritage, and the extraordinary contributions of the global Indian diaspora. Whether you are hoisting the tricolor flag with local community circles or remembering the patriotic tunes of home from your German workspace, we celebrate your journey of self-reliance, growth, and excellence.`;
         advisoryAngle = `\n☀️ **A Professional Insight on Residential Sovereignty:**
@@ -743,7 +768,7 @@ As the beautiful glow of brass diyas lights up your German apartment and the swe
         advisoryAngle = `\n💰 **Strategic Year-End Tax Blessings (The Rürup Optimization):**
 In Indian tradition, Diwali heralds a season of financial prosperity and securing future wealth. In Germany, high earner bracket taxes can be heavy, but there is an elegant tax shelter: contributions to the **Basisrente (Rürup Pension Plan)** are highly tax-deductible (up to 100%). 
 
-By executing a strategic year-end top-up contribution before December 31st, you can lower your tax bracket, saving thousands of Euros in high taxable income while channeling funds into a world-class, protected retirement yield. Let's coordinate a quick consultation to capture your tax savings for this fiscal year!`;
+By executing a strategic year-end top-up contribution before December 31st, you can lower your tax bracket, saving thousands of Euros in high taxable income while channeling funds into a world-class, protected retirement yield. Let's coordinate a quick sync to capture your tax savings for this fiscal year!`;
 
       } else if (nameLow.includes("holi")) {
         subject = `📧 OUTREACH CAMPAIGN: Wishing you a Vibrant, Safe, and Color-Filled Holi! 🎨🌸`;
@@ -799,14 +824,14 @@ A central pillar of non-violence is solving differences in complete peace and ha
         bodyText = `We extend our warmest, most sincere wishes to you on the celebration of **${item.name}**! 
 
 Celebrating the values, warmth, and traditional joy of this beautiful milestone here in Germany keeps our roots alive and strengthens our active Indian expat bonds. Your journey as a leader in your industry in Germany is a source of pride, and we celebratively walk alongside you.`;
-        advisoryAngle = `\n🛡️ **Your Ever-Present Expat Shield:**
-Your safety is our absolute priority. When celebrating milestones, let's keep your lifestyle protections healthy. Whether updating personal risk cover or maximizing tax savings, ExpatShield acts as your loyal representative, helping you navigate German bureaucracy. Connect with us anytime!`;
+        advisoryAngle = `\n🛡️ **Your Ever-Present Protection Shield:**
+Your safety is our absolute priority. When celebrating milestones, let's keep your lifestyle protections healthy. Whether updating personal risk cover or maximizing tax savings, InsuraSpace acts as your loyal representative, helping you navigate German bureaucracy. Connect with us anytime!`;
       }
     } else {
       // General/Global or non-Indian Specific Holidays
       if (nameLow.includes("thanksgiving")) {
         subject = `📧 OUTREACH CAMPAIGN: Warm Thanksgiving Wishes – Gratitude & Safe Travels 🦃🍂`;
-        bodyText = `As **Thanksgiving** approaches, we want to share our deepest gratitude for your trust in ExpatShield. 
+        bodyText = `As **Thanksgiving** approaches, we want to share our deepest gratitude for your trust in InsuraSpace. 
 
 For our expat community, national holidays of gratitude serve as a comforting bridge of memories. Gathering to share warmth, turkey feasts, and counting our blessings reminds us that community is what truly keeps us secure abroad.`;
         advisoryAngle = `\n✈️ **Holiday Travel Safeguards:**
@@ -814,7 +839,7 @@ With families traveling long distances, the risk of luggage loss or unexpected e
       
       } else if (nameLow.includes("christmas") || nameLow.includes("new year")) {
         subject = `📧 OUTREACH CAMPAIGN: Wishing you Warm Winter Holidays & A Peaceful New Year 🎄✨`;
-        bodyText = `As Germany wraps itself in winter magic and cozy Christmas markets, the entire team at ExpatShield wish you a very happy and peaceful holiday season! 
+        bodyText = `As Germany wraps itself in winter magic and cozy Christmas markets, the entire team at InsuraSpace wish you a very happy and peaceful holiday season! 
 
 Whether you are packing your bags to visit loved ones back home, heading to the slopes, or enjoying the quiet comfort of your German home, we hope this festive rest brings rejuvenation, safety, and deep happiness.`;
         advisoryAngle = `\n🏡 **Burglary, Frozen Pipes, and Winter Break Protections:**
@@ -831,7 +856,7 @@ Long weekends are prime times for exploration! If you are traveling outside Germ
       }
     }
 
-    const body = `Dear ExpatShield Representative,
+    const body = `Dear InsuraSpace Representative,
     
 This is your automated pre-campaign reminder scheduled for **2 days prior** to **${item.name} (${item.date})** to reach the **${item.community}** target group.
 
@@ -852,7 +877,7 @@ We are incredibly grateful to accompany you as your trusted expat broker in Germ
 Have a beautiful, celebratory season!
 
 Warmest regards,
-Senior Expat Representative | ExpatShield Germany
+Senior Representative | InsuraSpace Germany
 Email: ${recipient}
 Office: Munich, Germany`;
 
@@ -924,7 +949,7 @@ Office: Munich, Germany`;
               <div className="space-y-1 text-left">
                 <div className="font-extrabold text-[10px] tracking-wider text-slate-400 flex items-center gap-1.5 uppercase">
                   <ShieldCheck className="w-3.5 h-3.5 text-primary-blue" />
-                  <span>EXPATSHIELD GERMANY</span>
+                  <span>INSURASPACE GERMANY</span>
                 </div>
                 <h1 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">
                   Free Initial Insurance Assessment
@@ -960,7 +985,7 @@ Office: Munich, Germany`;
                     Assessment Intake Received!
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-md mx-auto">
-                    Thank you, <strong className="text-slate-700">{leadFormName}</strong>! Your ExpatShield Support representative has received your profile and started compiling your coverage audit.
+                    Thank you, <strong className="text-slate-700">{leadFormName}</strong>! Your InsuraSpace Support representative has received your profile and started compiling your coverage audit.
                   </p>
                 </div>
 
@@ -976,7 +1001,7 @@ Office: Munich, Germany`;
                 </div>
 
                 <div className="text-[10px] text-slate-400 leading-relaxed">
-                  You are now listed under <strong>"Leads"</strong> inside the ExpatShield Admin dashboard panel.
+                  You are now listed under <strong>"Leads"</strong> inside the InsuraSpace Admin dashboard panel.
                 </div>
 
                 <div className="flex gap-3 justify-center pt-2">
@@ -1233,7 +1258,7 @@ Office: Munich, Germany`;
           </div>
           
           <div className="text-center text-[9.5px] text-slate-400 font-medium mt-4 select-none">
-            © 2026 ExpatShield Germany Hub. Prepared for local community assessment networks.
+            © 2026 InsuraSpace Germany Hub. Prepared for local community assessment networks.
           </div>
         </div>
       ) : !activeAgent ? (
@@ -1246,7 +1271,7 @@ Office: Munich, Germany`;
             <div className="text-center space-y-2">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-400 font-extrabold text-[10px] tracking-wider uppercase rounded-full">
                 <ShieldCheck className="w-4 h-4" />
-                <span>EXPATSHIELD SECURE PORTAL</span>
+                <span>INSURASPACE SECURE PORTAL</span>
               </div>
               <h2 className="text-xl font-black text-white tracking-tight">
                 {authMode === "login" ? "Representative Sign-In" : "Agent Registration"}
@@ -1290,7 +1315,7 @@ Office: Munich, Germany`;
                     <label className="block text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">Company Name (Optional)</label>
                     <input
                       type="text"
-                      placeholder="e.g. ExpatShield Germany"
+                      placeholder="e.g. InsuraSpace Germany"
                       value={authCompany}
                       onChange={(e) => setAuthCompany(e.target.value)}
                       className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
@@ -1306,7 +1331,7 @@ Office: Munich, Germany`;
                   <input
                     type="email"
                     required
-                    placeholder="agent@expatshield.de"
+                    placeholder="agent@insuraspace.de"
                     value={authEmail}
                     onChange={(e) => setAuthEmail(e.target.value)}
                     className="w-full bg-slate-800 border border-slate-705 rounded-lg pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
@@ -1475,7 +1500,7 @@ Office: Munich, Germany`;
             <div>
               <div className="font-extrabold text-lg tracking-[-0.5px] text-primary-blue flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-primary-blue" />
-                <span>ExpatShield <span className="text-[#64748b] font-normal">Workspace</span></span>
+                <span>InsuraSpace <span className="text-[#64748b] font-normal">Workspace</span></span>
               </div>
               <div className="text-[10px] text-[#94a3b8] tracking-wider uppercase font-bold mt-1">CLIENT ASSISTANCE PORTAL</div>
             </div>
@@ -1597,7 +1622,7 @@ Office: Munich, Germany`;
             </div>
             <div className="text-[10px] bg-white border border-slate-200 p-2 rounded flex flex-col gap-0.5 shadow-3xs">
               <span className="text-slate-400 font-bold uppercase text-[7px] tracking-wider">Registered Session</span>
-              <span className="font-mono text-slate-700 truncate" title={activeAgent?.email}>{activeAgent ? activeAgent.email : "agent@expatshield.de"}</span>
+              <span className="font-mono text-slate-700 truncate" title={activeAgent?.email}>{activeAgent ? activeAgent.email : "agent@insuraspace.de"}</span>
             </div>
             <button
               type="button"
@@ -1609,7 +1634,7 @@ Office: Munich, Germany`;
                   actionLabel: "Sign Out",
                   isDestructive: true,
                   onConfirm: () => {
-                    localStorage.removeItem("expatshield_active_session");
+                    removeLocalStorageItem("insuraspace_active_session");
                     setActiveAgent(null);
                     setAuthSuccess("Workspace session sealed successfully.");
                   }
@@ -1703,7 +1728,7 @@ Office: Munich, Germany`;
                     actionLabel: "Sign Out",
                     isDestructive: true,
                     onConfirm: () => {
-                      localStorage.removeItem("expatshield_active_session");
+                      removeLocalStorageItem("insuraspace_active_session");
                       setActiveAgent(null);
                       setAuthSuccess("Workspace session sealed successfully.");
                     }
@@ -3416,7 +3441,7 @@ Office: Munich, Germany`;
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-1.5">
               <Building2 className="w-4 h-4 text-primary-blue" />
-              <span>&copy; {new Date().getFullYear()} ExpatShield Insurance Representative Portal. Global Expat Consulting Germany.</span>
+              <span>&copy; {new Date().getFullYear()} InsuraSpace Insurance Representative Portal. Global Expat Consulting Germany.</span>
             </div>
             <div className="flex items-center gap-4 text-slate-400 select-none">
               <span>GDPR Certified</span>
@@ -3480,7 +3505,7 @@ Office: Munich, Germany`;
                     </div>
                     <div>
                       <div className="font-bold text-slate-800">{activeAgent ? activeAgent.name : "Support Representative"}</div>
-                      <div className="text-[10px] text-slate-500 font-mono font-medium">{activeAgent ? activeAgent.email : "support-de@expatshield.pro"}</div>
+                      <div className="text-[10px] text-slate-500 font-mono font-medium">{activeAgent ? activeAgent.email : "support-de@insuraspace.de"}</div>
                       <div className="text-[9px] text-[#2563eb] font-bold uppercase tracking-wider">{activeAgent ? (activeAgent.company || "Independent Representative") : "Global Expat Specialist Group"}</div>
                     </div>
                   </div>
@@ -3518,7 +3543,7 @@ Office: Munich, Germany`;
                         const url = URL.createObjectURL(blob);
                         const link = document.createElement("a");
                         link.href = url;
-                        link.download = `expatshield_profile_dossier_${activeAgent?.email || "agent"}.json`;
+                        link.download = `insuraspace_profile_dossier_${activeAgent?.email || "agent"}.json`;
                         link.click();
                         URL.revokeObjectURL(url);
                       }}
@@ -3538,20 +3563,20 @@ Office: Munich, Germany`;
                           isDestructive: true,
                           onConfirm: () => {
                             // 1. Get current list of agents
-                            const savedAgentsStr = localStorage.getItem("expatshield_registered_agents");
+                            const savedAgentsStr = getLocalStorageItem("insuraspace_registered_agents");
                             if (savedAgentsStr) {
                               try {
                                 const agents: AgentUser[] = JSON.parse(savedAgentsStr);
                                 const updatedAgents = agents.filter(a => a.email.toLowerCase() !== activeAgent?.email.toLowerCase());
-                                localStorage.setItem("expatshield_registered_agents", JSON.stringify(updatedAgents));
+                                localStorage.setItem("insuraspace_registered_agents", JSON.stringify(updatedAgents));
                               } catch (e) {}
                             }
                             // 2. Erase isolated custom clients list
                             if (activeAgent) {
-                              localStorage.removeItem(`expatshield_custom_clients_${activeAgent.email}`);
+                              removeLocalStorageItem(`insuraspace_custom_clients_${activeAgent.email}`);
                             }
                             // 3. Purge session keys
-                            localStorage.removeItem("expatshield_active_session");
+                            removeLocalStorageItem("insuraspace_active_session");
                             // 4. Reset state parameters
                             setActiveAgent(null);
                             setIsSettingsOpen(false);
@@ -3594,9 +3619,9 @@ Office: Munich, Germany`;
                         const val = e.target.value.trim();
                         setGeminiApiKey(val);
                         if (val) {
-                          localStorage.setItem("expatshield_byok_key", val);
+                          localStorage.setItem("insuraspace_byok_key", val);
                         } else {
-                          localStorage.removeItem("expatshield_byok_key");
+                          removeLocalStorageItem("insuraspace_byok_key");
                         }
                       }}
                       className="w-full bg-white border border-slate-200 rounded-md pl-2.5 pr-12 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-primary-blue font-mono"
@@ -3605,7 +3630,7 @@ Office: Munich, Germany`;
                       <button
                         onClick={() => {
                           setGeminiApiKey("");
-                          localStorage.removeItem("expatshield_byok_key");
+                          removeLocalStorageItem("insuraspace_byok_key");
                         }}
                         className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-rose-500 hover:text-rose-700 px-1 py-0.5 hover:bg-rose-50 rounded transition-all cursor-pointer"
                         title="Clear custom key"
@@ -3782,7 +3807,7 @@ Office: Munich, Germany`;
                         value={
                           typeof window !== "undefined" 
                             ? `${window.location.origin}${window.location.pathname}?leadForm=true`
-                            : "https://your-domain.pro/expatshield?leadForm=true"
+                            : "https://your-domain.pro/insuraspace?leadForm=true"
                         }
                         className="flex-1 bg-slate-50 border border-slate-200 rounded px-2 py-1 text-[9.5px] font-mono text-slate-600 select-all focus:outline-none"
                       />
@@ -3791,7 +3816,7 @@ Office: Munich, Germany`;
                         onClick={() => {
                           const url = typeof window !== "undefined" 
                             ? `${window.location.origin}${window.location.pathname}?leadForm=true`
-                            : "https://your-domain.pro/expatshield?leadForm=true";
+                            : "https://your-domain.pro/insuraspace?leadForm=true";
                           navigator.clipboard.writeText(url);
                           setIsCopyLinkSuccess(true);
                           setFileUploadSuccess("Lead Magnet URL copied to clipboard! You can share this in any Facebook group.");
